@@ -15,12 +15,7 @@ namespace ng
     class WindowsMouse : public IMouse
     {
     public:
-        explicit WindowsMouse(std::uint32_t id = 2u, std::string name = "Windows Mouse");
-
-        uint32_t GetId() const override;
-        uint32_t GetType() const override;
-        std::string GetName() const override;
-        bool IsConnected() const override;
+        WindowsMouse();
 
         void Update() override;
 
@@ -46,7 +41,5 @@ namespace ng
         bool m_hasPreviousPosition = false;
         float m_wheelDelta = 0.0f;
         std::vector<Event> m_pendingEvents;
-        std::uint32_t m_id = 2u;
-        std::string m_name = "Windows Mouse";
     };
 }

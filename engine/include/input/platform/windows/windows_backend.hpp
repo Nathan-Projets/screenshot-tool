@@ -20,8 +20,6 @@ namespace ng
         void PollEvents(std::vector<Event> &out) override;
         bool IsKeyDown(Key key) const override;
         bool IsMouseButtonDown(MouseButton button) const override;
-        void RefreshDevices(std::vector<std::shared_ptr<IKeyboard>> &keyboards,
-                            std::vector<std::shared_ptr<IMouse>> &mice) override;
 
     private:
         std::vector<std::shared_ptr<WindowsKeyboard>> m_keyboards;

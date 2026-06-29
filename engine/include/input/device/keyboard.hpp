@@ -9,9 +9,7 @@ namespace ng
     {
     public:
         virtual bool IsKeyDown(Key key) const = 0;
-
         virtual bool WasKeyPressed(Key key) const = 0;
-
         virtual bool WasKeyReleased(Key key) const = 0;
     };
 }

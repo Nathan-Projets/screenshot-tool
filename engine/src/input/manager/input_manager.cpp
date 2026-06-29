@@ -4,36 +4,11 @@ namespace ng
 {
     InputManager::InputManager(std::unique_ptr<IBackend> backend) : m_backend(std::move(backend))
     {
-        RefreshDevices();
-    }
-
-    void InputManager::RefreshDevices()
-    {
-        if (!m_backend)
-        {
-            return;
-        }
-
-        m_keyboards.clear();
-        m_mice.clear();
-        m_backend->RefreshDevices(m_keyboards, m_mice);
-
-        if (m_activeKeyboardIndex >= m_keyboards.size())
-        {
-            m_activeKeyboardIndex = m_keyboards.empty() ? 0 : 0;
-        }
-
-        if (m_activeMouseIndex >= m_mice.size())
-        {
-            m_activeMouseIndex = m_mice.empty() ? 0 : 0;
-        }
     }
 
     void InputManager::Update()
     {
         m_events.clear();
-
-        RefreshDevices();
 
         if (m_backend)
         {

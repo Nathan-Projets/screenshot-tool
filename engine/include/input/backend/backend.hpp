@@ -17,7 +17,5 @@ namespace ng
         virtual void PollEvents(std::vector<Event> &out) = 0;
         virtual bool IsKeyDown(Key key) const = 0;
         virtual bool IsMouseButtonDown(MouseButton button) const = 0;
-        virtual void RefreshDevices(std::vector<std::shared_ptr<IKeyboard>> &keyboards,
-                                    std::vector<std::shared_ptr<IMouse>> &mice) = 0;
     };
 }

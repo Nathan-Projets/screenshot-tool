@@ -4,33 +4,8 @@
 
 namespace ng
 {
-    bool WindowsKeyboard::IsPressed(short state) noexcept
+    WindowsKeyboard::WindowsKeyboard()
     {
-        return (state & 0x8000) != 0;
-    }
-
-    WindowsKeyboard::WindowsKeyboard(std::uint32_t id, std::string name) : m_id(id), m_name(std::move(name))
-    {
-    }
-
-    uint32_t WindowsKeyboard::GetId() const
-    {
-        return m_id;
-    }
-
-    uint32_t WindowsKeyboard::GetType() const
-    {
-        return 1u;
-    }
-
-    std::string WindowsKeyboard::GetName() const
-    {
-        return m_name;
-    }
-
-    bool WindowsKeyboard::IsConnected() const
-    {
-        return true;
     }
 
     void WindowsKeyboard::Update()
@@ -80,6 +55,11 @@ namespace ng
         std::vector<Event> events = std::move(m_pendingEvents);
         m_pendingEvents.clear();
         return events;
+    }
+
+    bool WindowsKeyboard::IsPressed(short state) noexcept
+    {
+        return (state & 0x8000) != 0;
     }
 
     int WindowsKeyboard::ToVirtualKey(Key key) noexcept

@@ -4,33 +4,8 @@
 
 namespace ng
 {
-    bool WindowsMouse::IsPressed(short state) noexcept
+    WindowsMouse::WindowsMouse()
     {
-        return (state & 0x8000) != 0;
-    }
-
-    WindowsMouse::WindowsMouse(std::uint32_t id, std::string name) : m_id(id), m_name(std::move(name))
-    {
-    }
-
-    uint32_t WindowsMouse::GetId() const
-    {
-        return m_id;
-    }
-
-    uint32_t WindowsMouse::GetType() const
-    {
-        return 2u;
-    }
-
-    std::string WindowsMouse::GetName() const
-    {
-        return m_name;
-    }
-
-    bool WindowsMouse::IsConnected() const
-    {
-        return true;
     }
 
     void WindowsMouse::Update()
@@ -113,6 +88,11 @@ namespace ng
         std::vector<Event> events = std::move(m_pendingEvents);
         m_pendingEvents.clear();
         return events;
+    }
+
+    bool WindowsMouse::IsPressed(short state) noexcept
+    {
+        return (state & 0x8000) != 0;
     }
 
     int WindowsMouse::ToVirtualMouseButton(MouseButton button) noexcept

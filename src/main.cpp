@@ -42,31 +42,6 @@ int main(int argc, char const *argv[])
             std::println("Left mouse button is down");
         }
 
-        const auto &events = manager.GetEvents();
-        for (const auto &event : events)
-        {
-            switch (event.type)
-            {
-            case ng::EventType::KeyPressed:
-                std::println("Key pressed: {}", event.device);
-                break;
-            case ng::EventType::KeyReleased:
-                std::println("Key released: {}", event.device);
-                break;
-            case ng::EventType::MouseButtonPressed:
-                std::println("Mouse button pressed: {}", event.device);
-                break;
-            case ng::EventType::MouseButtonReleased:
-                std::println("Mouse button released: {}", event.device);
-                break;
-            case ng::EventType::MouseMoved:
-                std::println("Mouse moved");
-                break;
-            default:
-                break;
-            }
-        }
-
         std::this_thread::sleep_for(std::chrono::milliseconds(50));
     }
 
