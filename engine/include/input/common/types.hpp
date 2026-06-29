@@ -1,0 +1,112 @@
+#pragma once
+
+#include <cstdint>
+
+namespace ng
+{
+    enum class Key
+    {
+        Unknown = 0,
+
+        A,
+        B,
+        C,
+        D,
+        E,
+        F,
+        G,
+        H,
+        I,
+        J,
+        K,
+        L,
+        M,
+        N,
+        O,
+        P,
+        Q,
+        R,
+        S,
+        T,
+        U,
+        V,
+        W,
+        X,
+        Y,
+        Z,
+
+        Num0,
+        Num1,
+        Num2,
+        Num3,
+        Num4,
+        Num5,
+        Num6,
+        Num7,
+        Num8,
+        Num9,
+
+        Escape,
+        Enter,
+        Space,
+        Backspace,
+        Tab,
+
+        Left,
+        Right,
+        Up,
+        Down,
+
+        LeftShift,
+        RightShift,
+        LeftCtrl,
+        RightCtrl,
+        LeftAlt,
+        RightAlt,
+
+        F1,
+        F2,
+        F3,
+        F4,
+        F5,
+        F6,
+        F7,
+        F8,
+        F9,
+        F10,
+        F11,
+        F12
+    };
+
+    enum class MouseButton
+    {
+        Left,
+        Right,
+        Middle,
+        X1,
+        X2
+    };
+
+    enum class EventType
+    {
+        None,
+
+        DeviceConnected,
+        DeviceDisconnected,
+
+        KeyPressed,
+        KeyReleased,
+
+        MouseButtonPressed,
+        MouseButtonReleased,
+
+        MouseMoved,
+        MouseWheel
+    };
+
+    struct Event
+    {
+        EventType type = EventType::None;
+        uint32_t device;
+    };
+}
