@@ -22,8 +22,10 @@ namespace ng
         bool IsButtonDown(MouseButton button) const override;
         bool WasButtonPressed(MouseButton button) const override;
         bool WasButtonReleased(MouseButton button) const override;
+        
         int GetX() const override;
         int GetY() const override;
+
         float GetWheelDelta() const override;
 
         std::vector<Event> ConsumeEvents();

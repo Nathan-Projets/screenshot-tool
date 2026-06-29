@@ -3,9 +3,8 @@
 #include <thread>
 #include <print>
 
+#include <input/backend/backend_factory.hpp>
 #include <input/manager/input_manager.hpp>
-#include <input/platform/windows/windows_backend.hpp>
-#include <input/platform/windows/windows_backend_factory.hpp>
 #include <input/platform/windows/windows_keyboard.hpp>
 #include <input/platform/windows/windows_mouse.hpp>
 
@@ -13,8 +12,7 @@ int main(int argc, char const *argv[])
 {
     std::println("Start Application");
 
-    ng::WindowsBackendFactory windowsFactory;
-    ng::InputManager manager{std::move(windowsFactory.CreateInputBackend())};
+    ng::InputManager manager{ng::BackendFactory::Create()};
 
     manager.RegisterKeyboard(std::make_shared<ng::WindowsKeyboard>());
     manager.RegisterMouse(std::make_shared<ng::WindowsMouse>());
