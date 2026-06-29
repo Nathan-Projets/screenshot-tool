@@ -13,9 +13,25 @@ namespace ng
     class BackendFactory
     {
     public:
-        virtual ~BackendFactory() = default;
+        enum class BackendType
+        {
+            Unknown = 0,
+            Windows,
+            Linux
+        };
 
-        virtual std::unique_ptr<IBackend> CreateInputBackend() = 0;
+        static std::unique_ptr<IBackend> Create(const BackendType &type)
+        {
+            if (type == BackendType::Windows)
+            {
+                return std::make_unique<WindowsBackend>();
+            }
+            if (type == BackendType::Linux)
+            {
+                return {};
+            }
+            return {};
+        }
 
         static std::unique_ptr<IBackend> Create()
         {
