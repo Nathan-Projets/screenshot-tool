@@ -27,7 +27,7 @@ namespace ng
         std::vector<Event> ConsumeEvents() override;
 
     private:
-        static int ToKeyCode(Key key) noexcept;
+        static int ToKeyCode(Display* display, Key key) noexcept;
         static bool IsPressed(int keyCode, const unsigned char *keymap) noexcept;
 
         std::array<bool, 256> m_keys{};

@@ -89,7 +89,7 @@ namespace ng
 
     enum class EventType
     {
-        None,
+        Unknown = 0,
 
         DeviceConnected,
         DeviceDisconnected,
@@ -106,7 +106,7 @@ namespace ng
 
     struct Event
     {
-        EventType type = EventType::None;
+        ng::EventType type = ng::EventType::Unknown;
         uint32_t device;
     };
 }
