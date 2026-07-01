@@ -2,24 +2,17 @@
 
 namespace ng
 {
-    InputManager::InputManager(std::unique_ptr<IBackend> backend) : m_backend(std::move(backend))
-    {
-    }
-
     void InputManager::Update()
     {
         m_events.clear();
-
-        if (m_backend)
-        {
-            m_backend->PollEvents(m_events);
-        }
 
         for (const auto &keyboard : m_keyboards)
         {
             if (keyboard)
             {
                 keyboard->Update();
+                const auto keyboardEvents = keyboard->ConsumeEvents();
+                m_events.insert(m_events.end(), keyboardEvents.begin(), keyboardEvents.end());
             }
         }
 
@@ -28,6 +21,8 @@ namespace ng
             if (mouse)
             {
                 mouse->Update();
+                const auto mouseEvents = mouse->ConsumeEvents();
+                m_events.insert(m_events.end(), mouseEvents.begin(), mouseEvents.end());
             }
         }
     }
@@ -39,7 +34,17 @@ namespace ng
             return keyboard->IsKeyDown(key);
         }
 
-        return m_backend ? m_backend->IsKeyDown(key) : false;
+        return false;
+    }
+
+    bool InputManager::IsComboDown(std::initializer_list<Key> keys) const
+    {
+        if (const auto keyboard = GetActiveKeyboard())
+        {
+            return keyboard->IsComboDown(keys);
+        }
+
+        return false;
     }
 
     bool InputManager::IsMouseButtonDown(MouseButton button) const
@@ -49,7 +54,7 @@ namespace ng
             return mouse->IsButtonDown(button);
         }
 
-        return m_backend ? m_backend->IsMouseButtonDown(button) : false;
+        return false;
     }
 
     void InputManager::RegisterKeyboard(std::shared_ptr<IKeyboard> keyboard)

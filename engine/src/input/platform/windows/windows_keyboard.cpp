@@ -20,7 +20,7 @@ namespace ng
 
             if (isDown != m_previousKeys[index])
             {
-                Event event{};
+                Event event;
                 event.type = isDown ? EventType::KeyPressed : EventType::KeyReleased;
                 event.device = static_cast<std::uint32_t>(index);
                 m_pendingEvents.push_back(event);
@@ -36,6 +36,18 @@ namespace ng
     {
         const int virtualKey = ToVirtualKey(key);
         return virtualKey != 0 && m_keys[static_cast<std::size_t>(virtualKey)];
+    }
+
+    bool WindowsKeyboard::IsComboDown(std::initializer_list<Key> keys) const
+    {
+        for (const Key &key : keys)
+        {
+            if (!IsKeyDown(key))
+            {
+                return false;
+            }
+        }
+        return true;
     }
 
     bool WindowsKeyboard::WasKeyPressed(Key key) const

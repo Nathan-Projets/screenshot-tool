@@ -1,11 +1,11 @@
 #pragma once
 
 #include <cstddef>
+#include <initializer_list>
 #include <memory>
 #include <vector>
 
 #include "input/common/types.hpp"
-#include "input/backend/backend.hpp"
 #include "input/device/keyboard.hpp"
 #include "input/device/mouse.hpp"
 
@@ -14,12 +14,12 @@ namespace ng
     class InputManager
     {
     public:
-        explicit InputManager(std::unique_ptr<IBackend> backend);
+        InputManager() = default;
 
         void Update();
-        void RefreshDevices();
 
         bool IsKeyDown(Key key) const;
+        bool IsComboDown(std::initializer_list<Key> key) const;
         bool IsMouseButtonDown(MouseButton button) const;
 
         void RegisterKeyboard(std::shared_ptr<IKeyboard> keyboard);
@@ -37,7 +37,6 @@ namespace ng
         const std::vector<Event> &GetEvents() const;
 
     private:
-        std::unique_ptr<IBackend> m_backend;
         std::vector<std::shared_ptr<IKeyboard>> m_keyboards;
         std::vector<std::shared_ptr<IMouse>> m_mice;
         std::size_t m_activeKeyboardIndex = 0;

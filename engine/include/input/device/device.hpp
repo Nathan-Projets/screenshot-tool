@@ -1,7 +1,8 @@
 #pragma once
 
-#include <string>
-#include <cstdint>
+#include <vector>
+
+#include "input/common/types.hpp"
 
 namespace ng
 {
@@ -9,7 +10,8 @@ namespace ng
     {
     public:
         virtual ~IDevice() = default;
-        
+
         virtual void Update() = 0;
+        virtual std::vector<Event> ConsumeEvents() = 0;
     };
 }

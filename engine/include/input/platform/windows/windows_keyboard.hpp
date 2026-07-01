@@ -20,6 +20,7 @@ namespace ng
         void Update() override;
 
         bool IsKeyDown(Key key) const override;
+        bool IsComboDown(std::initializer_list<Key> keys) const override;
         bool WasKeyPressed(Key key) const override;
         bool WasKeyReleased(Key key) const override;
 
