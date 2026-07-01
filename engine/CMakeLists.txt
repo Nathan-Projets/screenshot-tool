@@ -3,6 +3,7 @@ add_library(ng STATIC)
 target_sources(ng PRIVATE
    src/input/manager/input_manager.cpp
 
+   src/input/platform/windows/windows_input_factory.cpp
    src/input/platform/windows/windows_keyboard.cpp
    src/input/platform/windows/windows_mouse.cpp
 )

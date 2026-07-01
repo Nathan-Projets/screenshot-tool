@@ -20,9 +20,13 @@ namespace ng
 
         bool IsKeyDown(Key key) const;
         bool IsComboDown(std::initializer_list<Key> key) const;
+        bool WasKeyPressed(Key key) const;
+        bool WasKeyReleased(Key key) const;
         bool IsMouseButtonDown(MouseButton button) const;
 
+        // if keyboard is the first register, it sets it as the active one
         void RegisterKeyboard(std::shared_ptr<IKeyboard> keyboard);
+        // if mouse is the first register, it sets it as the active one
         void RegisterMouse(std::shared_ptr<IMouse> mouse);
 
         void SetActiveKeyboard(std::size_t index);

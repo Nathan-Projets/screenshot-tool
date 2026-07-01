@@ -1,7 +1,5 @@
 #include "input/platform/windows/windows_mouse.hpp"
 
-#include <utility>
-
 namespace ng
 {
     WindowsMouse::WindowsMouse()

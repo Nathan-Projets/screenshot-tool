@@ -1,7 +1,5 @@
 #include "input/platform/windows/windows_keyboard.hpp"
 
-#include <utility>
-
 namespace ng
 {
     WindowsKeyboard::WindowsKeyboard()

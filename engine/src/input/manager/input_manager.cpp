@@ -33,7 +33,6 @@ namespace ng
         {
             return keyboard->IsKeyDown(key);
         }
-
         return false;
     }
 
@@ -43,7 +42,24 @@ namespace ng
         {
             return keyboard->IsComboDown(keys);
         }
+        return false;
+    }
 
+    bool InputManager::WasKeyPressed(Key key) const
+    {
+        if (const auto keyboard = GetActiveKeyboard())
+        {
+            return keyboard->WasKeyPressed(key);
+        }
+        return false;
+    }
+
+    bool InputManager::WasKeyReleased(Key key) const
+    {
+        if (const auto keyboard = GetActiveKeyboard())
+        {
+            return keyboard->WasKeyReleased(key);
+        }
         return false;
     }
 
@@ -53,7 +69,6 @@ namespace ng
         {
             return mouse->IsButtonDown(button);
         }
-
         return false;
     }
 
@@ -61,6 +76,10 @@ namespace ng
     {
         if (keyboard)
         {
+            if (m_keyboards.empty())
+            {
+                SetActiveKeyboard(0);
+            }
             m_keyboards.push_back(std::move(keyboard));
         }
     }
@@ -69,6 +88,10 @@ namespace ng
     {
         if (mouse)
         {
+            if (m_mice.empty())
+            {
+                SetActiveMouse(0);
+            }
             m_mice.push_back(std::move(mouse));
         }
     }

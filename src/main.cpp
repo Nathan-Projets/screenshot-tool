@@ -1,8 +1,11 @@
 #include <chrono>
 #include <thread>
 #include <print>
+#include <memory>
 
+#include <input/factory/input_factory.hpp>
 #include <input/manager/input_manager.hpp>
+#include <input/platform/windows/windows_input_factory.hpp>
 #include <input/platform/windows/windows_keyboard.hpp>
 #include <input/platform/windows/windows_mouse.hpp>
 
@@ -10,21 +13,24 @@ int main(int argc, char const *argv[])
 {
     std::println("Start Application");
 
-    ng::InputManager manager{};
+    std::unique_ptr<ng::IInputFactory> factory = std::make_unique<ng::WindowsInputFactory>();
 
-    manager.RegisterKeyboard(std::make_shared<ng::WindowsKeyboard>());
-    manager.RegisterMouse(std::make_shared<ng::WindowsMouse>());
-
-    manager.SetActiveKeyboard(0);
-    manager.SetActiveMouse(0);
+    ng::InputManager manager;
+    manager.RegisterKeyboard(factory->CreateKeyboard());
+    manager.RegisterMouse(factory->CreateMouse());
 
     for (;;)
     {
         manager.Update();
 
-        if (manager.IsKeyDown(ng::Key::A))
+        if (manager.WasKeyPressed(ng::Key::A))
         {
-            std::println("A is held down");
+            std::println("A is pressed");
+        }
+
+        if (manager.WasKeyReleased(ng::Key::A))
+        {
+            std::println("A is released");
         }
 
         if (manager.IsKeyDown(ng::Key::Escape))
