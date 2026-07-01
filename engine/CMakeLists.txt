@@ -23,5 +23,7 @@ target_include_directories(ng PUBLIC
    ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
 
-target_link_libraries(ng PUBLIC
-)
+if(UNIX)
+   find_package(X11 REQUIRED)
+   target_link_libraries(ng PUBLIC X11::X11)
+endif()
