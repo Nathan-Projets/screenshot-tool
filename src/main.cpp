@@ -5,15 +5,17 @@
 
 #include <input/factory/input_factory.hpp>
 #include <input/manager/input_manager.hpp>
-#include <input/platform/windows/windows_input_factory.hpp>
-#include <input/platform/windows/windows_keyboard.hpp>
-#include <input/platform/windows/windows_mouse.hpp>
 
 int main(int argc, char const *argv[])
 {
     std::println("Start Application");
 
-    std::unique_ptr<ng::IInputFactory> factory = std::make_unique<ng::WindowsInputFactory>();
+    std::unique_ptr<ng::IInputFactory> factory = ng::IInputFactory::CreateFactory();
+    if (!factory)
+    {
+        std::println("No input factory available for this platform");
+        return EXIT_FAILURE;
+    }
 
     ng::InputManager manager;
     manager.RegisterKeyboard(factory->CreateKeyboard());

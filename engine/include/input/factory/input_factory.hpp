@@ -14,5 +14,7 @@ namespace ng
 
         virtual std::shared_ptr<IKeyboard> CreateKeyboard() = 0;
         virtual std::shared_ptr<IMouse> CreateMouse() = 0;
+
+        static std::unique_ptr<IInputFactory> CreateFactory();
     };
 }
