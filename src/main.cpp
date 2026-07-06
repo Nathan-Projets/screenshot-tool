@@ -28,8 +28,8 @@ int main(int argc, char const *argv[])
     {
         manager.Update();
 
-        bool isLeftCombo = manager.IsComboDown({ng::Key::Asterik, ng::Key::LeftCtrl});
-        bool isRightCombo = manager.IsComboDown({ng::Key::Asterik, ng::Key::RightCtrl});
+        bool isLeftCombo = manager.IsComboDown({ng::Key::Asterisk, ng::Key::LeftCtrl});
+        bool isRightCombo = manager.IsComboDown({ng::Key::Asterisk, ng::Key::RightCtrl});
 
         if (!isStateScreenshot && (isLeftCombo || isRightCombo))
         {
@@ -53,6 +53,8 @@ int main(int argc, char const *argv[])
                                                 std::min(startPosition.second, manager.GetActiveMouse()->GetY())};
                 std::pair<int, int> maxPosition{std::max(startPosition.first, manager.GetActiveMouse()->GetX()),
                                                 std::max(startPosition.second, manager.GetActiveMouse()->GetY())};
+
+                // TODO: Implement screenshot functionality here
 
                 std::println("Screenshot taken from ({}, {}) to ({}, {})", minPosition.first, minPosition.second, maxPosition.first, maxPosition.second);
             }

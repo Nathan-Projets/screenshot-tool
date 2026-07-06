@@ -77,7 +77,7 @@ namespace ng
         F11,
         F12,
 
-        Asterik
+        Asterisk
     };
 
     enum class MouseButton

@@ -221,6 +221,8 @@ namespace ng
             return XKeysymToKeycode(display, XK_F11);
         case Key::F12:
             return XKeysymToKeycode(display, XK_F12);
+        case Key::Asterisk:
+            return XKeysymToKeycode(display, XK_asterisk);
         default:
             return 0;
         }
