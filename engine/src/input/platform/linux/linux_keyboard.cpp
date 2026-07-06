@@ -29,7 +29,10 @@ namespace ng
             XQueryKeymap(m_display, reinterpret_cast<char *>(keymap));
         }
 
-        for (int value = static_cast<int>(Key::A); value <= static_cast<int>(Key::F12); ++value)
+        const int keyStart = static_cast<int>(Key::Unknown) + 1;
+        const int keyEnd = static_cast<int>(Key::UnknownEnd);
+
+        for (int value = keyStart; value < keyEnd; ++value)
         {
             const Key key = static_cast<Key>(value);
             const int keyCode = ToKeyCode(m_display, key);

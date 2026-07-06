@@ -33,6 +33,7 @@ int main(int argc, char const *argv[])
 
         if (!isStateScreenshot && (isLeftCombo || isRightCombo))
         {
+            std::println("Screenshot mode activated");
             isStateScreenshot = true;
         }
 

@@ -77,7 +77,8 @@ namespace ng
         F11,
         F12,
 
-        Asterisk
+        Asterisk,
+        UnknownEnd // this is used as an upper bound for the enum, not an actual key
     };
 
     enum class MouseButton
