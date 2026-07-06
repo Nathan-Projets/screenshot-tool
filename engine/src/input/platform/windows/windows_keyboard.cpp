@@ -202,6 +202,8 @@ namespace ng
             return VK_F11;
         case Key::F12:
             return VK_F12;
+        case Key::Asterik:
+            return VK_OEM_5;
         default:
             return 0;
         }

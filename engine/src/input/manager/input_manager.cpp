@@ -72,6 +72,24 @@ namespace ng
         return false;
     }
 
+    bool InputManager::WasMouseButtonPressed(MouseButton button) const
+    {
+        if (const auto mouse = GetActiveMouse())
+        {
+            return mouse->WasButtonPressed(button);
+        }
+        return false;
+    }
+
+    bool InputManager::WasMouseButtonReleased(MouseButton button) const
+    {
+        if (const auto mouse = GetActiveMouse())
+        {
+            return mouse->WasButtonReleased(button);
+        }
+        return false;
+    }
+
     void InputManager::RegisterKeyboard(std::shared_ptr<IKeyboard> keyboard)
     {
         if (keyboard)
