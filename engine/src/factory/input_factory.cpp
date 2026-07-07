@@ -1,4 +1,4 @@
-#include "input/factory/input_factory.hpp"
+#include "factory/input_factory.hpp"
 
 #if defined(_WIN32)
 #include "input/platform/windows/windows_input_factory.hpp"

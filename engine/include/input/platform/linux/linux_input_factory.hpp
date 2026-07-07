@@ -2,7 +2,7 @@
 
 #include <memory>
 
-#include "input/factory/input_factory.hpp"
+#include "factory/input_factory.hpp"
 
 namespace ng
 {

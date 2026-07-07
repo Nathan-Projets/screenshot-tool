@@ -1,8 +1,11 @@
 add_library(ng STATIC)
 
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED True)
+
 target_sources(ng PRIVATE
    src/input/manager/input_manager.cpp
-   src/input/factory/input_factory.cpp
+   src/factory/input_factory.cpp
 )
 
 if(WIN32)
@@ -10,6 +13,7 @@ if(WIN32)
       src/input/platform/windows/windows_input_factory.cpp
       src/input/platform/windows/windows_keyboard.cpp
       src/input/platform/windows/windows_mouse.cpp
+      src/graphics/platform/windows/windows_screen.cpp
    )
 elseif(UNIX)
    target_sources(ng PRIVATE
