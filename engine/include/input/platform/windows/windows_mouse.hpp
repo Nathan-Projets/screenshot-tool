@@ -27,7 +27,7 @@ namespace ng
 
         float GetWheelDelta() const override;
 
-        std::vector<Event> ConsumeEvents();
+        std::vector<Event> ConsumeEvents() override;
 
     private:
         bool IsPressed(short state) noexcept;

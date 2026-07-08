@@ -23,7 +23,7 @@ namespace ng
         bool WasKeyPressed(Key key) const override;
         bool WasKeyReleased(Key key) const override;
 
-        std::vector<Event> ConsumeEvents();
+        std::vector<Event> ConsumeEvents() override;
 
     private:
         bool IsPressed(short state) noexcept;

@@ -6,6 +6,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED True)
 target_sources(ng PRIVATE
    src/input/manager/input_manager.cpp
    src/factory/input_factory.cpp
+   src/graphics/display.cpp
 )
 
 if(WIN32)
@@ -26,6 +27,9 @@ endif()
 target_include_directories(ng PUBLIC 
    ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
+
+find_package(SDL3 REQUIRED)
+target_link_libraries(ng PUBLIC SDL3::SDL3)
 
 if(UNIX)
    find_package(X11 REQUIRED)
